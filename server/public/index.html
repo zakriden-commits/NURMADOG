@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0e">
+  <meta name="description" content="Официальный сайт виртуальной лиги SASFC по EA SPORTS UFC 3. Ростер бойцов, правила, примеры твиттеров и заявка помощником.">
+  <title>SASFC — виртуальная лига UFC 3</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="#top" aria-label="SASFC — на главную">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-label">SAS<span>FC</span><small>OFFICIAL LEAGUE SITE</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Открыть меню"><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Главная навигация">
+        <a href="#start">Старт</a>
+        <a href="#roster">Ростер</a>
+        <a href="#tweets">Твиттеры</a>
+        <a href="#rules">Правила</a>
+        <a href="#helpers">Помощники</a>
+      </nav>
+      <button class="admin-open" id="openAdmin" type="button"><span class="admin-dot"></span> Админ-панель</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="heroTitle">
+      <div class="hero-kicker"><span class="kicker-line"></span> ОФИЦИАЛЬНЫЙ САЙТ SASFC · EA SPORTS UFC 3 <span class="kicker-line"></span></div>
+      <div class="hero-orbit" aria-hidden="true"><span class="orbit-ring orbit-ring-one"></span><span class="orbit-ring orbit-ring-two"></span><span class="orbit-cross orbit-cross-one"></span><span class="orbit-cross orbit-cross-two"></span></div>
+      <h1 id="heroTitle" class="hero-wordmark">SAS<span>FC</span></h1>
+      <p class="hero-subtitle">Карьера бойца. Твоя история.<br><strong>Всё начинается с правильного выбора.</strong></p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#start">Пройти стартовый опрос <span aria-hidden="true">↗</span></a>
+        <a class="button button-quiet" href="#roster">Открыть ростер <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-note"><span class="status-pulse"></span> Ростер UFC 3 · 10 весовых категорий</div>
+      <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>10</span></div>
+    </section>
+
+    <section class="stat-strip shell" aria-label="О лиге">
+      <div class="stat-cell"><span class="stat-value">10</span><span class="stat-label">дивизионов UFC 3</span></div>
+      <div class="stat-cell"><span class="stat-value" id="statRosterCount">264</span><span class="stat-label">позиций в ростере</span></div>
+      <div class="stat-cell"><span class="stat-value stat-live"><i></i> LIVE</span><span class="stat-label">статус бойцов обновляет админ</span></div>
+      <div class="stat-mark" aria-hidden="true">S / F</div>
+    </section>
+
+    <section class="section shell" id="start" aria-labelledby="startTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">ПЕРЕД ТЕМ КАК НАЧАТЬ</p><h2 id="startTitle">Пойми формат.<br><span>Выбери свой темп.</span></h2></div>
+        <p class="section-lead">Короткий опрос поможет разобраться, как устроена лига. Ответы останутся в этом браузере и никуда не отправляются.</p>
+      </div>
+      <div class="onboarding-grid">
+        <aside class="onboarding-aside">
+          <span class="aside-number">01 <i>— 04</i></span>
+          <div class="aside-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h3>Не знаком с лиговыми твиттерами?</h3>
+          <p>Это нормально. В блоке ниже есть простое объяснение и готовый пример — посмотри его перед ответом.</p>
+          <a href="#tweets" class="text-link">Что такое «твиттер»? <span>↗</span></a>
+          <div class="aside-foot">САЙТ НЕ ЗАКЛЮЧАЕТ КОНТРАКТ АВТОМАТИЧЕСКИ</div>
+        </aside>
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-topline"><span id="quizStepLabel">ШАГ 01 / 04</span><span class="quiz-progress-track"><span id="quizProgress"></span></span></div>
+          <div id="quizContent" aria-live="polite"></div>
+          <div class="quiz-footer">
+            <button class="button button-quiet button-small" id="quizBack" type="button" hidden>← Назад</button>
+            <span id="quizHint" class="quiz-hint">Выбери один вариант, чтобы продолжить</span>
+            <button class="button button-primary button-small" id="quizNext" type="button">Дальше <span>→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-roster" id="roster" aria-labelledby="rosterTitle">
+      <div class="shell">
+        <div class="section-heading roster-heading">
+          <div><p class="eyebrow">10 ДИВИЗИОНОВ · БОЙЦЫ EA SPORTS UFC 3</p><h2 id="rosterTitle">Найди своего<br><span>бойца.</span></h2></div>
+          <div class="roster-heading-side"><p class="section-lead">Свободен — можно запросить. Занят — имя зачёркнуто, рядом указан владелец. Боец закрепляется только после ответа администратора.</p><p class="roster-photo-note">Портреты добавляются администратором в панели; без фото отображается нейтральная заглушка.</p><a href="#rules" class="text-link">Сначала прочитай правила <span>↗</span></a></div>
+        </div>
+        <div class="roster-toolbar">
+          <label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="fighterSearch" placeholder="Найти бойца…" autocomplete="off" aria-label="Найти бойца"></label>
+          <div class="status-filters" role="group" aria-label="Фильтр по статусу">
+            <button class="filter-pill active" data-status="all" type="button">Все <span id="countAll">—</span></button>
+            <button class="filter-pill" data-status="free" type="button">Свободны <span id="countFree">—</span></button>
+            <button class="filter-pill" data-status="busy" type="button">Заняты <span id="countBusy">—</span></button>
+          </div>
+        </div>
+        <div class="division-tabs" id="divisionTabs" role="tablist" aria-label="Весовые категории"></div>
+        <div class="roster-summary"><span id="rosterSummary">Загружаем ростер…</span><span class="roster-key"><i class="key-free"></i> свободен <i class="key-busy"></i> занят</span></div>
+        <div id="rosterGroups" class="roster-groups" aria-live="polite"></div>
+        <div class="roster-source"><span class="source-mark">i</span><p>По публикации Forbes, в игре 234 разных бойца; в 10 весах это 264 игровые позиции, потому что некоторые версии доступны в нескольких дивизионах. Статусы «свободен» и «занят» относятся к лиге SASFC и меняются администратором.<br><a href="https://www.forbes.com/sites/brianmazique/2018/01/20/ea-ufc-3-roster-complete-list-of-all-fighters-in-every-weight-class/" target="_blank" rel="noopener noreferrer">Forbes · полный ростер и рейтинги, 20.01.2018 ↗</a> · <a href="https://themaclife.com/entertainment/full-ea-ufc-3-roster-revealed/" target="_blank" rel="noopener noreferrer">материал об объявлении EA: The Mac Life ↗</a></p></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="tweets" aria-labelledby="tweetsTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">АКТИВНОСТЬ · ИСТОРИЯ БОЙЦА</p><h2 id="tweetsTitle">Твиттер — это<br><span>голос бойца.</span></h2></div>
+        <p class="section-lead">Внутри лиги «твиттером» называют короткий пост от лица твоего бойца. Пиши регулярно в чате лиги: рассказывай о подготовке, реакции на вызовы и ожидании боя.</p>
+      </div>
+      <div class="tweet-grid">
+        <div class="tweet-explainer">
+          <div class="tweet-step"><b>01</b><span>Возьми фотографию своего бойца</span></div>
+          <div class="tweet-step"><b>02</b><span>Начни подпись с имени и слов «в соцсетях»</span></div>
+          <div class="tweet-step"><b>03</b><span>Добавь текст от его лица и отправь в чат лиги</span></div>
+          <div class="tweet-warning"><span>!</span><p>За длительную неактивность бойца могут передать другому участнику. Активность важна, но она не гарантирует бой сразу — смотри раздел правил.</p></div>
+        </div>
+        <div class="tweet-demo-wrap">
+          <div class="demo-label"><span class="live-dot"></span> ПРИМЕР ПОСТА</div>
+          <article class="tweet-demo" id="tweetPreview">
+            <div class="tweet-photo" id="tweetPhotoFrame" aria-label="Место для фото бойца">
+              <div class="photo-placeholder"><span class="photo-sun"></span><span class="photo-silhouette"></span><small>ФОТО БОЙЦА</small></div>
+              <img id="tweetPhotoPreview" alt="Загруженная фотография бойца" hidden>
+            </div>
+            <div class="tweet-copy">
+              <p class="tweet-name" id="tweetNamePreview">Khabib Nurmagomedov <span>в соцсетях:</span></p>
+              <p id="tweetTextPreview">Подготовка продолжается. Я готов выйти против любого соперника из топа. Скоро увидимся в октагоне. 🦅</p>
+              <span class="tweet-tag">#SASFC · ПЕРЕД БОЕМ</span>
+            </div>
+          </article>
+          <div class="tweet-controls">
+            <label class="upload-example">＋ Загрузить фото в пример<input type="file" id="tweetPhotoInput" accept="image/png,image/jpeg,image/webp"></label>
+            <button type="button" class="text-button" id="copyTweet">Скопировать текст</button>
+          </div>
+          <p class="fine-print">Фото для примера не сохраняется на сервер и исчезнет после обновления страницы.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-rules" id="rules" aria-labelledby="rulesTitle">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">ПРОЧИТАЙ ПЕРЕД ВСТУПЛЕНИЕМ</p><h2 id="rulesTitle">Правила<br><span>без сюрпризов.</span></h2></div>
+          <div class="rules-alert"><span class="alert-symbol">!</span><p><strong>Важно:</strong> если формат тебе не подходит — спокойно напиши владельцу. Не бери бойца без согласования.</p></div>
+        </div>
+        <div class="rules-layout">
+          <div class="rules-index"><span>РЕГЛАМЕНТ SASFC</span><b>Честная игра начинается<br>с уважения к правилам.</b><a class="button button-outline" href="https://t.me/sasnytg" target="_blank" rel="noopener noreferrer">Связаться с владельцем <span>↗</span></a></div>
+          <div class="rules-list">
+            <details class="rule-item" id="rule-01" open>
+              <summary><span class="rule-num">01</span><span class="rule-title">Как выбрать бойца и подписать контракт</span><span class="rule-plus" aria-hidden="true"></span></summary>
+              <div class="rule-body"><ol><li>Найди в ростере свободного бойца в нужном весе.</li><li>Нажми «Запросить бойца» и сохрани карточку-заявку, если нужна копия выбора.</li><li>Напиши владельцу лиги <a href="https://t.me/sasnytg" target="_blank" rel="noopener noreferrer">@sasnytg</a> в Telegram: укажи имя бойца и приложи скриншот сайта.</li><li>Дождись подтверждения и ссылки от владельца. Только после этого контракт считается согласованным.</li><li>После получения ссылки обязательно прочитай правила от начала до конца — в них вся суть лиги.</li></ol><p class="rule-note">Нажатие кнопки на сайте не бронирует бойца автоматически. Не начинай вести бойца и не объявляй контракт без разрешения владельца.</p></div>
+            </details>
+            <details class="rule-item">
+              <summary><span class="rule-num">02</span><span class="rule-title">Твиттеры, активность и отдых</span><span class="rule-plus" aria-hidden="true"></span></summary>
+              <div class="rule-body"><p>Твиттер — это пост в чате лиги от лица бойца: фотография и короткий текст. Публикуй их регулярно, чтобы поддерживать историю и активность бойца. При длительном отсутствии активности бойца могут освободить и передать участнику, который ведёт его активнее.</p><p>Не требуй бой сразу: карточки составляются по активности, но ожидание возможно. Если ты дрался на нескольких кардах подряд, тебе могут дать передышку, даже если ты продолжал писать твиттеры. Это нормально — дождись следующего назначения и уточняй вопросы у владельца.</p><p class="rule-note">Формат поста и пример находятся в разделе <a href="#tweets">«Твиттеры»</a> выше.</p></div>
+            </details>
+            <details class="rule-item">
+              <summary><span class="rule-num">03</span><span class="rule-title">Бои, игра и количество раундов</span><span class="rule-plus" aria-hidden="true"></span></summary>
+              <div class="rule-body"><ul><li>Поединки проводятся в <strong>EA SPORTS UFC 3</strong>. Собственная PlayStation и сама игра участнику для просмотра/проведения не нужны: в бою за вашего бойца играет бот.</li><li>Обычные бои предварительного карда — 3 раунда. Бои основного карда также могут идти 3 раунда; ко-мейн и мейн-ивент проводятся по 5 раундов.</li><li>Титульный бой — в том числе за временный пояс — проводится по 5 раундов. Если в лиге появится пояс BMF, его титульный бой также будет пятираундовым.</li><li>Терпение обязательно: отсутствие назначенного боя сейчас не означает, что о тебе забыли. При необходимости напиши владельцу вежливо.</li></ul><p class="rule-note">Конкретный кард, соперников и исключения объявляет владелец лиги.</p></div>
+            </details>
+            <details class="rule-item">
+              <summary><span class="rule-num">04</span><span class="rule-title">Обмен, продажа и передача бойцов</span><span class="rule-plus" aria-hidden="true"></span></summary>
+              <div class="rule-body"><p><strong>Самостоятельно менять, обменивать или продавать бойцов строго запрещено.</strong> Не договаривайся о передаче в обход владельца. Любые вопросы о смене бойца, исключениях и похожих ситуациях сначала адресуй владельцу SASFC в личные сообщения: <a href="https://t.me/sasnytg" target="_blank" rel="noopener noreferrer">@sasnytg</a>.</p><p class="rule-note rule-note-danger">Нарушение этого правила может привести к бану и попаданию в чёрный список лиги.</p></div>
+            </details>
+            <details class="rule-item">
+              <summary><span class="rule-num">05</span><span class="rule-title">Общение и уважение к участникам</span><span class="rule-plus" aria-hidden="true"></span></summary>
+              <div class="rule-body"><p>Соблюдай порядок в чате и личных сообщениях, общайся корректно, не провоцируй участников. Если заметил рекламу или переманивание участников в другие лиги, нарушения поведения либо спорную ситуацию — сообщи владельцу, а не устраивай конфликт самостоятельно.</p><p>Относись с уважением к решениям организатора и другим участникам. Если не согласен с правилами, напиши владельцу и не вступай, пока вопрос не прояснён.</p></div>
+            </details>
+          </div>
+        </div>
+        <div class="rules-bottom"><span class="rules-bottom-mark">SASFC</span><p>Перед заявкой убедись, что прочитал <strong>все пять разделов</strong> и согласен соблюдать их.</p><a href="https://t.me/sasnytg" target="_blank" rel="noopener noreferrer">@sasnytg ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="helpers" aria-labelledby="helpersTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">КОМАНДА ЛИГИ · ЗАЯВКА ПОМОЩНИКОМ</p><h2 id="helpersTitle">Хочешь помогать<br><span>развивать SASFC?</span></h2></div>
+        <p class="section-lead">Заполни заявку внимательно. TXT сохранится на твоём устройстве и на сервере лиги; копию отправь владельцу <a href="https://t.me/sasnytg" target="_blank" rel="noopener noreferrer">@sasnytg</a> в личные сообщения.</p>
+      </div>
+      <form class="helper-form" id="helperForm">
+        <div class="helper-form-top"><div><span class="form-eyebrow">ЗАЯВКА № 01</span><h3>Помощник SASFC</h3></div><span class="form-lock"><i></i> ТОЛЬКО ВЛАДЕЛЕЦ ВИДИТ ФАЙЛ</span></div>
+        <div class="helper-field-grid">
+          <label class="form-field"><span>Твоё имя или Telegram-ник</span><input type="text" id="helperContact" name="contact" placeholder="Например, @nickname" required maxlength="80"></label>
+          <fieldset class="yesno-field"><legend>1. Готов помогать в лиге?</legend><label><input type="radio" name="ready" value="Да" required><span>Да</span></label><label><input type="radio" name="ready" value="Нет"><span>Нет</span></label></fieldset>
+          <fieldset class="yesno-field"><legend>2. Готов обновлять рейтинги после каждого карда?</legend><label><input type="radio" name="rankings" value="Да" required><span>Да</span></label><label><input type="radio" name="rankings" value="Нет"><span>Нет</span></label></fieldset>
+          <fieldset class="yesno-field"><legend>3. Готов переносить твиттеры из чата в канал лиги?</legend><label><input type="radio" name="tweets" value="Да" required><span>Да</span></label><label><input type="radio" name="tweets" value="Нет"><span>Нет</span></label></fieldset>
+          <fieldset class="yesno-field"><legend>4. Готов следить за порядком в чате и сообщать о нарушениях владельцу?</legend><label><input type="radio" name="moderation" value="Да" required><span>Да</span></label><label><input type="radio" name="moderation" value="Нет"><span>Нет</span></label></fieldset>
+        </div>
+        <div class="helper-test-heading"><span class="test-marker">ТЕСТ</span><div><h4>Ответь своими словами</h4><p>Коротко и честно — это помогает понять, как ты видишь работу лиги.</p></div></div>
+        <div class="helper-answers">
+          <label class="form-field form-field-wide"><span>5. Боец с 15-го места выиграл нокаутом. На какое место ты бы его поднял? А если бы победил сабмишеном или скучным решением — что изменил бы и почему?</span><textarea id="helperRankingAnswer" name="rankingAnswer" rows="4" required maxlength="1500" placeholder="Опиши свою логику для каждого исхода…"></textarea></label>
+          <label class="form-field form-field-wide"><span>6. Приведи пример твиттера от лица бойца: что будет на фото и какой текст ты опубликуешь?</span><textarea id="helperTweetAnswer" name="tweetAnswer" rows="3" required maxlength="1200" placeholder="Имя бойца в соцсетях: …"></textarea></label>
+          <label class="form-field form-field-wide"><span>7. В чём, по-твоему, суть виртуальной лиги SASFC?</span><textarea id="helperLeagueAnswer" name="leagueAnswer" rows="3" required maxlength="1200" placeholder="Расскажи, как ты понимаешь формат…"></textarea></label>
+          <label class="form-field form-field-wide"><span>8. Расскажи немного о себе и почему хочешь стать помощником</span><textarea id="helperAbout" name="about" rows="3" required maxlength="1200" placeholder="Опыт, свободное время, идеи…"></textarea></label>
+        </div>
+        <div class="helper-form-bottom"><label class="application-consent"><input type="checkbox" id="helperConsent" required><span>Согласен сохранить ответы и контакт на сервере SASFC для рассмотрения заявки. Файл доступен только администратору; для удаления напиши @sasnytg. Не указывай пароль или другие секретные данные.</span></label><button class="button button-primary" type="submit">Скачать TXT и сохранить <span>↓</span></button></div>
+        <div class="form-success" id="helperSuccess" role="status" hidden></div>
+      </form>
+    </section>
+
+    <section class="contact-band shell">
+      <div class="contact-icon" aria-hidden="true">↗</div>
+      <div><p class="eyebrow">ЕСТЬ ВОПРОС?</p><h2>Напиши владельцу лиги.</h2><p>По выбору бойца, правилам, сменам и работе команды — уточняй напрямую.</p></div>
+      <a class="button button-primary" href="https://t.me/sasnytg" target="_blank" rel="noopener noreferrer">Telegram <strong>@sasnytg</strong> <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner"><a class="footer-brand" href="#top">SAS<span>FC</span></a><p>ВИРТУАЛЬНАЯ ЛИГА · EA SPORTS UFC 3</p><a href="#rules">Правила лиги ↑</a><span class="copyright">© SASFC · НЕ СВЯЗАНО С UFC / EA</span></div>
+  </footer>
+
+  <dialog class="app-dialog claim-dialog" id="claimDialog" aria-labelledby="claimTitle">
+    <div class="dialog-heading"><div><p class="eyebrow">ЗАПРОС БОЙЦА</p><h2 id="claimTitle">Твой выбор.</h2></div><button class="icon-button" type="button" data-close="claimDialog" aria-label="Закрыть">×</button></div>
+    <div id="claimDetails"></div>
+    <label class="form-field claim-contact"><span>Твой Telegram-ник (необязательно)</span><input id="claimContact" type="text" placeholder="@nickname" maxlength="80"></label>
+    <div class="claim-disclaimer"><strong>Важно:</strong> это заявка, а не подтверждённый контракт. Боец не закреплён, пока владелец не ответит.</div>
+    <div class="claim-actions"><button type="button" class="button button-outline" id="copyClaimText">Скопировать текст</button><button type="button" class="button button-outline" id="downloadClaimProof">Скачать карточку PNG</button><a class="button button-primary" id="contactOwner" href="https://t.me/sasnytg" target="_blank" rel="noopener noreferrer">Написать @sasnytg <span>↗</span></a></div>
+  </dialog>
+
+  <dialog class="app-dialog admin-dialog" id="adminDialog" aria-labelledby="adminDialogTitle">
+    <div class="dialog-heading"><div><p class="eyebrow">SASFC · УПРАВЛЕНИЕ РОСТЕРОМ</p><h2 id="adminDialogTitle">Админ-панель</h2></div><button class="icon-button" type="button" data-close="adminDialog" aria-label="Закрыть">×</button></div>
+    <section class="admin-login-state" id="adminLoginState">
+      <div class="admin-login-mark" aria-hidden="true">S<span>/</span>F</div>
+      <p>Доступ только для администратора. Пароль проверяется сервером; он не хранится в браузере.</p>
+      <form id="adminLoginForm" class="admin-login-form"><label class="form-field"><span>Пароль администратора</span><input type="password" id="adminPassword" autocomplete="current-password" required placeholder="Введи пароль"></label><button class="button button-primary" type="submit">Войти <span>→</span></button><p id="adminLoginError" class="form-error" role="alert" hidden></p></form>
+    </section>
+    <section class="admin-panel-state" id="adminPanelState" hidden>
+      <div class="admin-panel-bar"><div><span class="admin-live"><i></i> СЕССИЯ АКТИВНА</span><p id="adminSummary">Управляй статусом бойцов и владельцами.</p></div><button class="button button-quiet button-small" id="adminLogout" type="button">Выйти</button></div>
+      <div class="admin-section-tabs" id="adminSectionTabs" role="tablist" aria-label="Разделы админ-панели"><button class="admin-section-tab active" type="button" data-admin-section="roster" role="tab" aria-selected="true">Ростер</button><button class="admin-section-tab" type="button" data-admin-section="applications" role="tab" aria-selected="false">Заявки помощников <span id="adminApplicationCount">0</span></button></div>
+      <section class="admin-pane" id="adminRosterPane" role="tabpanel">
+        <div class="admin-tools"><label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="adminSearch" placeholder="Найти бойца…" aria-label="Поиск бойца в админ-панели"></label><select id="adminDivisionFilter" aria-label="Фильтр по весу"><option value="all">Все веса</option></select><button type="button" class="button button-outline button-small" id="exportRoster">Экспорт CSV</button></div>
+        <p class="admin-photo-note">Чтобы добавить фото: выбери изображение в карточке бойца и сохрани. PNG, JPG или WebP до 2 МБ.</p>
+        <div id="adminRoster" class="admin-roster-list"></div>
+      </section>
+      <section class="admin-pane" id="adminApplicationsPane" role="tabpanel" hidden>
+        <div class="applications-head"><div><h3>Заявки помощников</h3><p>Загруженные TXT доступны только после входа. Скачай заявку или удали её после рассмотрения.</p></div><button type="button" class="button button-outline button-small" id="refreshApplications">Обновить</button></div>
+        <div id="adminApplications" class="admin-applications-list"></div>
+      </section>
+    </section>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="proofCanvas" width="1200" height="720" hidden></canvas>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "sasfc-ufc3-virtual-league",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Официальный сайт виртуальной лиги SASFC по EA SPORTS UFC 3",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "check": "node --check server/index.js && node --check server/public/app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

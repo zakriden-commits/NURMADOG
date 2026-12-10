@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: sasfc-ufc3-league
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: arena/bf55d90d-nurmadog
+    buildCommand: npm run check && npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.3
+      - key: PERSISTENT_STORAGE_REQUIRED
+        value: "true"
+      - key: SUPABASE_BUCKET
+        value: sasfc-fighter-images
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
